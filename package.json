@@ -1,0 +1,32 @@
+{
+  "name": "cubelab",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testCfopAnalyzer.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testAutoF2lUtils.mjs && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testPersonalCoach.mjs && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testShareSolve.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testBattleLive.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testF2lCase.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testSolveSource.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testF2lLibrary.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testSolveHistory.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testF2lOpportunities.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testPairBoundaries.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testReplayTimeline.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testHotkeys.ts && node --disable-warning=ExperimentalWarning --import ./scripts/registerAlias.mjs --experimental-strip-types scripts/testFormatTime.ts",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "cubing": "^0.66.1",
+    "lucide-react": "^1.84.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
