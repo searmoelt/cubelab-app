@@ -34,7 +34,8 @@ const FACE_ORDER: FaceKey[] = ["D", "U", "F", "B", "L", "R"];
 // 4: when progress ties in Cross face selection, the face whose F2L finishes before the cube is fully solved is preferred.
 // 5: the face that completes Cross + 4 slots before the last layer (at least 4 HTM) comes before the progress score.
 // 6: Cross color names are English (White, Yellow, ...) instead of the old localized names.
-export const CFOP_ANALYSIS_VERSION = 6;
+// 7: a pair carried as an intact block (F U R U' R' F') counts as a temporary disturbance.
+export const CFOP_ANALYSIS_VERSION = 7;
 
 const FACE_COLORS: Record<FaceKey, string> = {
   U: "White",
@@ -280,11 +281,25 @@ export async function analyzeCfopSolve(
       let start = searchLimit;
       while (start - 1 > crossEndIdx && solvedAt(start - 1)) start--;
 
-      // If the disturbance before it was only temporary, the real placement is the earlier solved moment
-      for (;;) {
-        let j = start - 1;
-        while (j > crossEndIdx && !solvedAt(j)) j--;
-        if (j <= crossEndIdx || !isTemporaryDisturbance(states, slot, j, start)) break;
+    // If the disturbance before it was only temporary, the real placement is the earlier solved moment.
+    // Two kinds of temporary disturbance: the pair stays in one face's layer (F' ... F), or the pair is
+    // carried around as an intact corner+edge block the whole time (F U R U' R' F').
+    const joinedKeys = getValidJoinedBlockSet(kpuzzle, slot);
+    const staysJoined = (from: number, to: number): boolean => {
+      for (let m = from + 1; m < to; m++) {
+        if (!isTrueJoinedBlock(states[m], slot, joinedKeys)) return false;
+      }
+      return true;
+    };
+    for (;;) {
+      let j = start - 1;
+      while (j > crossEndIdx && !solvedAt(j)) j--;
+      if (
+        j <= crossEndIdx ||
+        !(isTemporaryDisturbance(states, slot, j, start) || staysJoined(j, start))
+      ) {
+        break;
+      }
         start = j;
         while (start - 1 > crossEndIdx && solvedAt(start - 1)) start--;
       }
